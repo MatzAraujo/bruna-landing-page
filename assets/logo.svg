@@ -1,0 +1,21 @@
+<svg width="200" height="80" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- Elemento gráfico - folha orgânica -->
+  <path d="M15 25 Q20 15 30 20 Q35 25 30 35 Q25 40 20 35 Q15 30 15 25 Z"
+        fill="#BFD8C2"
+        opacity="0.8"/>
+  <circle cx="22" cy="28" r="2" fill="#4A5D4E"/>
+
+  <!-- Texto principal "Bruna" -->
+  <text x="45" y="35" font-family="serif" font-size="28" font-weight="600" fill="#4A5D4E">
+    Bruna
+  </text>
+
+  <!-- Subtítulo -->
+  <text x="45" y="55" font-family="sans-serif" font-size="8" font-weight="500" fill="#8E8E8E" text-transform="uppercase" letter-spacing="1">
+    Nutrição Clínica & Comportamental
+  </text>
+
+  <!-- Elemento decorativo - círculo orgânico -->
+  <circle cx="180" cy="25" r="8" fill="none" stroke="#6F8A75" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="175" cy="40" r="4" fill="#E7B9A7" opacity="0.7"/>
+</svg>
