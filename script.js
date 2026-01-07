@@ -278,11 +278,11 @@ document.addEventListener("DOMContentLoaded", function () {
         end: "bottom top",
         scrub: 1,
       },
-      y: -50,
+      y: -30,
       ease: "none",
     });
 
-    // Efeito parallax nos cards (movimento sutil)
+    // Efeito parallax nos cards
     gsap.to(".card", {
       scrollTrigger: {
         trigger: ".why-bruna",
@@ -542,4 +542,54 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   images.forEach((img) => imageObserver.observe(img));
+
+  // Back to Top Button functionality
+  initBackToTop();
 });
+
+function initBackToTop() {
+  const backToTopButton = document.getElementById('back-to-top');
+  const header = document.querySelector('.header');
+  const whyBrunaSection = document.querySelector('.why-bruna');
+
+  if (!backToTopButton || !header || !whyBrunaSection) return;
+
+  // Function to check if we should show the back-to-top button
+  function checkBackToTopVisibility() {
+    // Only show on mobile devices
+    if (window.innerWidth > 768) {
+      backToTopButton.classList.remove('show');
+      return;
+    }
+
+    const headerRect = header.getBoundingClientRect();
+    const whyBrunaRect = whyBrunaSection.getBoundingClientRect();
+
+    // Show button when header touches or passes the why-bruna section
+    const headerBottom = headerRect.bottom;
+    const whyBrunaTop = whyBrunaRect.top;
+
+    if (headerBottom >= whyBrunaTop) {
+      backToTopButton.classList.add('show');
+    } else {
+      backToTopButton.classList.remove('show');
+    }
+  }
+
+  // Add scroll event listener
+  window.addEventListener('scroll', checkBackToTopVisibility);
+
+  // Add resize event listener to handle mobile/desktop transitions
+  window.addEventListener('resize', checkBackToTopVisibility);
+
+  // Add click event listener to scroll to top
+  backToTopButton.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Initial check
+  checkBackToTopVisibility();
+}
