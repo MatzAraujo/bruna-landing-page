@@ -433,17 +433,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Animações agora são controladas pelo GSAP ScrollTrigger (implementadas acima)
 
-  // Header transparente no topo, sólido ao rolar
+  // Header transparente no topo, sólido ao rolar (apenas mobile)
   const header = document.querySelector(".header");
+  const whyBrunaSection = document.querySelector(".why-bruna");
+  const heroSection = document.querySelector(".hero");
   let lastScrollY = window.scrollY;
 
   window.addEventListener("scroll", function () {
     const currentScrollY = window.scrollY;
 
-    if (currentScrollY > 100) {
-      header.classList.add("scrolled");
-    } else {
+    // Apenas aplicar em dispositivos móveis
+    if (window.innerWidth >= 768) {
+      // Em desktop, manter comportamento normal
+      if (currentScrollY > 100) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+      header.classList.remove("olive-theme");
+      return;
+    }
+
+    // Em mobile: verificar se passou da seção hero (home)
+    const heroRect = heroSection.getBoundingClientRect();
+    const heroBottom = heroRect.bottom;
+
+    if (currentScrollY >= heroBottom - header.offsetHeight) {
+      // Passou da seção hero, aplicar tema olive
+      header.classList.add("olive-theme");
       header.classList.remove("scrolled");
+    } else {
+      // Ainda na seção hero, manter comportamento normal
+      header.classList.remove("olive-theme");
+
+      if (currentScrollY > 100) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
     }
 
     lastScrollY = currentScrollY;
@@ -499,13 +526,52 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 4000);
   }
 
-  // Adicionar estilos CSS para header scrolled e outros efeitos (mantido apenas header e botões)
+  // Adicionar estilos CSS para header scrolled, olive-theme e outros efeitos
   const style = document.createElement("style");
   style.textContent = `
         .header.scrolled {
             background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header.olive-theme {
+            background-color: var(--olive);
+            border-bottom: 1px solid var(--olive-dark);
+            transition: background-color 0.5s ease, border-bottom-color 0.5s ease;
+        }
+
+        .header.olive-theme .nav a {
+            color: var(--white);
+            transition: color 0.4s ease 0.1s;
+        }
+
+        .header.olive-theme .nav-logo {
+            background: var(--white);
+            color: var(--olive);
+            transition: background-color 0.4s ease 0.2s, color 0.4s ease 0.3s;
+        }
+
+        .header.olive-theme .logo-svg {
+            filter: brightness(0) invert(1);
+            transition: filter 0.4s ease 0.4s;
+        }
+
+        /* Transições suaves de volta ao normal */
+        .header:not(.olive-theme) {
+            transition: background-color 0.5s ease, border-bottom-color 0.5s ease;
+        }
+
+        .header:not(.olive-theme) .nav a {
+            transition: color 0.4s ease;
+        }
+
+        .header:not(.olive-theme) .nav-logo {
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .header:not(.olive-theme) .logo-svg {
+            transition: filter 0.4s ease;
         }
 
         .cta-button:disabled {
@@ -548,9 +614,9 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function initBackToTop() {
-  const backToTopButton = document.getElementById('back-to-top');
-  const header = document.querySelector('.header');
-  const whyBrunaSection = document.querySelector('.why-bruna');
+  const backToTopButton = document.getElementById("back-to-top");
+  const header = document.querySelector(".header");
+  const whyBrunaSection = document.querySelector(".why-bruna");
 
   if (!backToTopButton || !header || !whyBrunaSection) return;
 
@@ -558,7 +624,7 @@ function initBackToTop() {
   function checkBackToTopVisibility() {
     // Only show on mobile devices
     if (window.innerWidth > 768) {
-      backToTopButton.classList.remove('show');
+      backToTopButton.classList.remove("show");
       return;
     }
 
@@ -570,23 +636,23 @@ function initBackToTop() {
     const whyBrunaTop = whyBrunaRect.top;
 
     if (headerBottom >= whyBrunaTop) {
-      backToTopButton.classList.add('show');
+      backToTopButton.classList.add("show");
     } else {
-      backToTopButton.classList.remove('show');
+      backToTopButton.classList.remove("show");
     }
   }
 
   // Add scroll event listener
-  window.addEventListener('scroll', checkBackToTopVisibility);
+  window.addEventListener("scroll", checkBackToTopVisibility);
 
   // Add resize event listener to handle mobile/desktop transitions
-  window.addEventListener('resize', checkBackToTopVisibility);
+  window.addEventListener("resize", checkBackToTopVisibility);
 
   // Add click event listener to scroll to top
-  backToTopButton.addEventListener('click', function() {
+  backToTopButton.addEventListener("click", function () {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: "smooth",
     });
   });
 
