@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
     animateChatBubbles();
     animateTrustItems();
     animateFinalCTA();
+    animateSectionDivider();
 
     // Efeitos parallax sutis
     addParallaxEffects();
@@ -55,56 +56,82 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function animateHeroSection() {
-    // Timeline para animação do hero
-    const heroTl = gsap.timeline();
-
-    heroTl
-      .from(".hero-content h1", {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-      })
-      .from(
+    // Garantir que os elementos estejam inicialmente visíveis
+    gsap.set(
+      [
+        ".hero-content h1",
         ".hero-subtitle",
-        {
-          y: 30,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-        },
-        "-=0.6"
-      )
-      .from(
         ".cta-button.primary",
-        {
-          y: 30,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-        },
-        "-=0.4"
-      )
-      .from(
         ".trust-indicators",
-        {
-          y: 20,
-          opacity: 0,
-          duration: 0.6,
-          ease: "power3.out",
-        },
-        "-=0.4"
-      )
-      .from(
         ".hero-image",
-        {
-          x: 50,
-          opacity: 0,
-          duration: 1,
-          ease: "power3.out",
-        },
-        "-=0.8"
-      );
+      ],
+      {
+        opacity: 1,
+        y: 0,
+        x: 0,
+      }
+    );
+
+    // Pequeno delay para garantir que o DOM esteja pronto
+    gsap.delayedCall(0.1, () => {
+      // Agora definir estados iniciais para animação
+      gsap.set(".hero-content h1", { opacity: 0, y: 40 });
+      gsap.set(".hero-subtitle", { opacity: 0, y: 25 });
+      gsap.set(".cta-button.primary", { opacity: 0, y: 20 });
+      gsap.set(".trust-indicators", { opacity: 0, y: 15 });
+      gsap.set(".hero-image", { opacity: 0, x: 30 });
+
+      // Timeline para animação do hero com curvas suaves e timing mais lento
+      const heroTl = gsap.timeline();
+
+      heroTl
+        .to(".hero-content h1", {
+          y: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        })
+        .to(
+          ".hero-subtitle",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          },
+          "-=0.8"
+        )
+        .to(
+          ".cta-button.primary",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          },
+          "-=0.6"
+        )
+        .to(
+          ".trust-indicators",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          },
+          "-=0.5"
+        )
+        .to(
+          ".hero-image",
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          },
+          "-=0.7"
+        );
+    });
   }
 
   function animateSections() {
@@ -130,8 +157,8 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       y: 0,
-      duration: 0.8,
-      ease: "power3.out",
+      duration: 1,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
 
     gsap.to(".how-it-works h2", {
@@ -142,8 +169,8 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       y: 0,
-      duration: 0.8,
-      ease: "power3.out",
+      duration: 1,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
 
     gsap.to(".safety-trust h2", {
@@ -154,8 +181,8 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       y: 0,
-      duration: 0.8,
-      ease: "power3.out",
+      duration: 1,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
 
     gsap.to(".final-cta h2", {
@@ -166,8 +193,8 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       y: 0,
-      duration: 0.8,
-      ease: "power3.out",
+      duration: 1,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
   }
 
@@ -185,9 +212,9 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       y: 0,
-      duration: 0.8,
-      stagger: 0.2,
-      ease: "power3.out",
+      duration: 0.9,
+      stagger: 0.15,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
   }
 
@@ -205,9 +232,9 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       x: 0,
-      duration: 0.8,
-      stagger: 0.3,
-      ease: "power3.out",
+      duration: 0.9,
+      stagger: 0.25,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
   }
 
@@ -225,9 +252,9 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       x: 0,
-      duration: 0.6,
-      stagger: 0.15,
-      ease: "power3.out",
+      duration: 0.7,
+      stagger: 0.12,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
   }
 
@@ -250,9 +277,9 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       x: 0,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: "power3.out",
+      duration: 0.7,
+      stagger: 0.08,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     });
 
     gsap.to(".final-cta .cta-button.large", {
@@ -263,9 +290,87 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       opacity: 1,
       y: 0,
+      duration: 1,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      delay: 0.4,
+    });
+  }
+
+  function animateSectionDivider() {
+    // Animação sutil do divisor de seção (elemento signature)
+    gsap.set(".section-divider::before", {
+      scaleX: 0,
+      opacity: 0,
+    });
+
+    gsap.set(".section-divider::after", {
+      scaleX: 0,
+      opacity: 0,
+    });
+
+    gsap.set(".divider-center", {
+      scale: 0,
+      opacity: 0,
+    });
+
+    gsap.set(".divider-center::before", {
+      scale: 0,
+      opacity: 0,
+    });
+
+    // Animação da linha superior
+    gsap.to(".section-divider::before", {
+      scrollTrigger: {
+        trigger: ".section-divider",
+        start: "top 90%",
+        toggleActions: "play none none reverse",
+      },
+      scaleX: 1,
+      opacity: 0.3,
+      duration: 1.2,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    });
+
+    // Animação da linha inferior
+    gsap.to(".section-divider::after", {
+      scrollTrigger: {
+        trigger: ".section-divider",
+        start: "top 85%",
+        toggleActions: "play none none reverse",
+      },
+      scaleX: 1,
+      opacity: 0.2,
+      duration: 1.4,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      delay: 0.2,
+    });
+
+    // Animação do círculo central
+    gsap.to(".divider-center", {
+      scrollTrigger: {
+        trigger: ".section-divider",
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+      },
+      scale: 1,
+      opacity: 0.4,
       duration: 0.8,
-      ease: "power3.out",
-      delay: 0.3,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      delay: 0.4,
+    });
+
+    // Animação do centro interno
+    gsap.to(".divider-center::before", {
+      scrollTrigger: {
+        trigger: ".section-divider",
+        start: "top 75%",
+        toggleActions: "play none none reverse",
+      },
+      scale: 1,
+      opacity: 0.6,
+      duration: 0.6,
+      ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      delay: 0.6,
     });
   }
 
@@ -314,29 +419,27 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".card").forEach((card) => {
       card.addEventListener("mouseenter", () => {
         gsap.to(card, {
-          y: -10,
-          duration: 0.3,
-          ease: "power2.out",
+          y: -8,
+          duration: 0.4,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
         gsap.to(card.querySelector(".card-icon"), {
-          scale: 1.2,
-          rotation: 5,
-          duration: 0.3,
-          ease: "power2.out",
+          scale: 1.15,
+          duration: 0.4,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
       });
 
       card.addEventListener("mouseleave", () => {
         gsap.to(card, {
           y: 0,
-          duration: 0.3,
-          ease: "power2.out",
+          duration: 0.4,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
         gsap.to(card.querySelector(".card-icon"), {
           scale: 1,
-          rotation: 0,
-          duration: 0.3,
-          ease: "power2.out",
+          duration: 0.4,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
       });
     });
@@ -345,17 +448,17 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".cta-button").forEach((button) => {
       button.addEventListener("mouseenter", () => {
         gsap.to(button, {
-          scale: 1.05,
-          duration: 0.2,
-          ease: "power2.out",
+          scale: 1.03,
+          duration: 0.3,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
       });
 
       button.addEventListener("mouseleave", () => {
         gsap.to(button, {
           scale: 1,
-          duration: 0.2,
-          ease: "power2.out",
+          duration: 0.3,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
       });
     });
@@ -367,17 +470,17 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".nav a").forEach((link) => {
       link.addEventListener("mouseenter", () => {
         gsap.to(link, {
-          scale: 1.1,
-          duration: 0.2,
-          ease: "power2.out",
+          scale: 1.08,
+          duration: 0.3,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
       });
 
       link.addEventListener("mouseleave", () => {
         gsap.to(link, {
           scale: 1,
-          duration: 0.2,
-          ease: "power2.out",
+          duration: 0.3,
+          ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
         });
       });
     });
@@ -614,11 +717,10 @@ function animateChatBubblesOnScroll() {
   document.querySelectorAll(".chat-bubble").forEach((bubble) => {
     bubble.addEventListener("mouseenter", () => {
       gsap.to(bubble, {
-        y: -12,
-        scale: 1.05,
-        rotation: 1,
-        duration: 0.3,
-        ease: "power2.out",
+        y: -8,
+        scale: 1.02,
+        duration: 0.4,
+        ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
       });
     });
 
@@ -626,9 +728,8 @@ function animateChatBubblesOnScroll() {
       gsap.to(bubble, {
         y: 0,
         scale: 1,
-        rotation: 0,
-        duration: 0.3,
-        ease: "power2.out",
+        duration: 0.4,
+        ease: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
       });
     });
   });
