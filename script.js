@@ -306,17 +306,7 @@ document.addEventListener("DOMContentLoaded", function () {
       ease: "none",
     });
 
-    // Efeito de fade sutil no fundo das seções
-    gsap.to(".how-it-works", {
-      scrollTrigger: {
-        trigger: ".how-it-works",
-        start: "top bottom",
-        end: "center center",
-        scrub: 1,
-      },
-      backgroundColor: "rgba(74, 93, 78, 0.03)",
-      ease: "none",
-    });
+    // Efeitos parallax mantidos apenas nos elementos específicos
   }
 
   function addHoverEffects() {
@@ -370,20 +360,24 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    // Animação sutil para chat bubbles no hover
+    // Animação GSAP para chat bubbles no hover
     document.querySelectorAll(".chat-bubble").forEach((bubble) => {
       bubble.addEventListener("mouseenter", () => {
         gsap.to(bubble, {
-          scale: 1.02,
-          duration: 0.2,
+          y: -8,
+          scale: 1.03,
+          rotation: 0.5,
+          duration: 0.4,
           ease: "power2.out",
         });
       });
 
       bubble.addEventListener("mouseleave", () => {
         gsap.to(bubble, {
+          y: 0,
           scale: 1,
-          duration: 0.2,
+          rotation: 0,
+          duration: 0.4,
           ease: "power2.out",
         });
       });

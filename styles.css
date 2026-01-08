@@ -294,11 +294,12 @@ body {
   border-radius: 1.6rem;
   text-align: center;
   box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
   transform: translateY(-0.5rem);
+  box-shadow: 0 0.8rem 3rem rgba(0, 0, 0, 0.1);
 }
 
 .card-icon {
@@ -718,10 +719,7 @@ body {
   transition: all 0.3s ease;
 }
 
-/* Hover effects */
-.card:hover {
-  box-shadow: 0 0.8rem 3rem rgba(0, 0, 0, 0.1);
-}
+/* Hover effects mantidos no CSS principal */
 
 /* Loading states */
 .cta-button:active {
