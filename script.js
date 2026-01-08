@@ -360,28 +360,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    // Animação GSAP para chat bubbles no hover
-    document.querySelectorAll(".chat-bubble").forEach((bubble) => {
-      bubble.addEventListener("mouseenter", () => {
-        gsap.to(bubble, {
-          y: -8,
-          scale: 1.03,
-          rotation: 0.5,
-          duration: 0.4,
-          ease: "power2.out",
-        });
-      });
-
-      bubble.addEventListener("mouseleave", () => {
-        gsap.to(bubble, {
-          y: 0,
-          scale: 1,
-          rotation: 0,
-          duration: 0.4,
-          ease: "power2.out",
-        });
-      });
-    });
+    // Animação de entrada sequencial para chat bubbles quando a seção aparece
+    animateChatBubblesOnScroll();
 
     // Animação para links de navegação
     document.querySelectorAll(".nav a").forEach((link) => {
@@ -606,6 +586,53 @@ document.addEventListener("DOMContentLoaded", function () {
   // Back to Top Button functionality
   initBackToTop();
 });
+
+function animateChatBubblesOnScroll() {
+  // Configurar estado inicial dos chat bubbles
+  gsap.set(".chat-bubble", {
+    opacity: 0,
+    y: 30,
+    scale: 0.9,
+  });
+
+  // Animação sequencial quando a seção entra na viewport
+  gsap.to(".chat-bubble", {
+    scrollTrigger: {
+      trigger: ".chat-simulation",
+      start: "top 85%",
+      toggleActions: "play none none reverse",
+    },
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    duration: 0.6,
+    stagger: 0.3,
+    ease: "power2.out",
+  });
+
+  // Efeito de hover para chat bubbles
+  document.querySelectorAll(".chat-bubble").forEach((bubble) => {
+    bubble.addEventListener("mouseenter", () => {
+      gsap.to(bubble, {
+        y: -12,
+        scale: 1.05,
+        rotation: 1,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    });
+
+    bubble.addEventListener("mouseleave", () => {
+      gsap.to(bubble, {
+        y: 0,
+        scale: 1,
+        rotation: 0,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    });
+  });
+}
 
 function initBackToTop() {
   const backToTopButton = document.getElementById("back-to-top");
